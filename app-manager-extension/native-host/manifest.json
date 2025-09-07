@@ -1,0 +1,9 @@
+{
+  "name": "com.appmanager.host",
+  "description": "Native messaging host for App Manager Chrome Extension",
+  "path": "host_pythonw.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://YOUR_EXTENSION_ID_HERE/"
+  ]
+}

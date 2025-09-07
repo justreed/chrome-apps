@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Terminal Manager</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.1.0/css/xterm.css">
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+    <div id="terminal-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="tab-info">
+                <span id="current-tab-title">Loading...</span>
+                <button id="link-toggle" class="link-btn linked" title="Linked to tabs">
+                    🔗
+                </button>
+            </div>
+            <div class="terminal-tabs">
+                <div id="tab-list" class="tab-list"></div>
+                <button id="add-terminal" class="add-btn" title="New terminal">+</button>
+            </div>
+        </div>
+
+        <!-- Terminal Area -->
+        <div id="terminal-area" class="terminal-area">
+            <div id="terminal-wrapper" class="terminal-wrapper"></div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span id="terminal-size">65×51</span>
+            <span id="terminal-status">Ready</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.1.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.7.0/lib/xterm-addon-fit.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-web-links@0.8.0/lib/xterm-addon-web-links.js"></script>
+    <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

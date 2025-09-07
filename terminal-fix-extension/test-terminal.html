@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Terminal Fix Test Page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.1.0/css/xterm.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #1e1e1e;
+            color: #fff;
+        }
+        
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            width: 65ch;
+            background: #2d2d2d;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .main {
+            flex: 1;
+            background: #2d2d2d;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        h2 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+        
+        #terminal {
+            background: #000;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        .controls {
+            margin: 10px 0;
+        }
+        
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        .test-output {
+            background: #000;
+            color: #0f0;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 14px;
+            border-radius: 3px;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        
+        .status {
+            padding: 10px;
+            background: #333;
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+        
+        .status-item {
+            margin: 5px 0;
+        }
+        
+        .pass {
+            color: #4CAF50;
+        }
+        
+        .fail {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Sidebar (65 chars wide)</h2>
+            <div id="terminal"></div>
+            
+            <div class="controls">
+                <button onclick="testSpinner()">Test Spinner</button>
+                <button onclick="testWidth()">Test Width</button>
+                <button onclick="testInput()">Test Input</button>
+                <button onclick="clearTerminal()">Clear</button>
+            </div>
+            
+            <div class="status">
+                <h3>Terminal Status</h3>
+                <div class="status-item">Width: <span id="width-status">-</span></div>
+                <div class="status-item">Height: <span id="height-status">-</span></div>
+                <div class="status-item">Fix Applied: <span id="fix-status">-</span></div>
+            </div>
+        </div>
+        
+        <div class="main">
+            <h2>Test Results</h2>
+            
+            <div class="test-output" id="test-results">
+Test Results will appear here...
+
+Instructions:
+1. Load the Terminal Fix Extension
+2. This page should auto-detect and fix the terminal
+3. Use the test buttons to verify fixes
+
+Expected behavior:
+- Terminal width should be 65 characters
+- Spinners should update on same line
+- Input should work normally
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.1.0/lib/xterm.js"></script>
+    <script>
+        // Create terminal
+        const term = new Terminal({
+            cols: 80,  // Will be fixed to 65
+            rows: 24,
+            theme: {
+                background: '#1e1e1e',
+                foreground: '#d4d4d4'
+            }
+        });
+        
+        // Make globally accessible for extension
+        window.term = term;
+        
+        // Open terminal
+        term.open(document.getElementById('terminal'));
+        
+        // Write initial content
+        term.writeln('Terminal Fix Test Page');
+        term.writeln('='.repeat(65));
+        term.writeln('Width should be 65 characters');
+        term.writeln('');
+        term.write('$ ');
+        
+        // Update status
+        function updateStatus() {
+            document.getElementById('width-status').textContent = term.cols;
+            document.getElementById('width-status').className = term.cols === 65 ? 'pass' : 'fail';
+            
+            document.getElementById('height-status').textContent = term.rows;
+            
+            const fixed = term._fixed || false;
+            document.getElementById('fix-status').textContent = fixed ? 'Yes ✓' : 'No ✗';
+            document.getElementById('fix-status').className = fixed ? 'pass' : 'fail';
+        }
+        
+        // Test spinner
+        function testSpinner() {
+            const spinners = ['✶', '✻', '✽', '●', '*', '✢', '·'];
+            let i = 0;
+            
+            const interval = setInterval(() => {
+                // This should overwrite the same line
+                term.write('\r' + spinners[i % spinners.length] + ' Incanting... ');
+                i++;
+                
+                if (i >= 20) {
+                    clearInterval(interval);
+                    term.writeln('\r✓ Complete!                    ');
+                    addTestResult('Spinner Test', 'Check if animation stayed on one line');
+                }
+            }, 200);
+        }
+        
+        // Test width
+        function testWidth() {
+            term.writeln('');
+            term.writeln('Width Test (65 chars):');
+            term.writeln('|' + '='.repeat(63) + '|');
+            term.writeln('|1234567890'.repeat(6) + '12345|');
+            term.writeln('|' + ' '.repeat(30) + '65' + ' '.repeat(31) + '|');
+            term.writeln('|' + '='.repeat(63) + '|');
+            
+            addTestResult('Width Test', 'Lines should fit exactly without wrapping');
+        }
+        
+        // Test input
+        function testInput() {
+            term.writeln('');
+            term.write('Type something: ');
+            
+            let input = '';
+            const handler = term.onData((data) => {
+                if (data === '\r') {
+                    term.writeln('');
+                    term.writeln('You typed: ' + input);
+                    input = '';
+                    handler.dispose();
+                    addTestResult('Input Test', 'Characters should appear as you type');
+                } else if (data === '\x7f') { // Backspace
+                    if (input.length > 0) {
+                        input = input.slice(0, -1);
+                        term.write('\b \b');
+                    }
+                } else {
+                    input += data;
+                    term.write(data);
+                }
+            });
+        }
+        
+        // Clear terminal
+        function clearTerminal() {
+            term.clear();
+            term.write('$ ');
+        }
+        
+        // Add test result
+        function addTestResult(test, expected) {
+            const results = document.getElementById('test-results');
+            const timestamp = new Date().toLocaleTimeString();
+            results.textContent += `\n[${timestamp}] ${test}\n  Expected: ${expected}\n`;
+            results.scrollTop = results.scrollHeight;
+        }
+        
+        // Update status periodically
+        setInterval(updateStatus, 1000);
+        updateStatus();
+        
+        // Listen for extension messages
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'terminalFixed') {
+                term._fixed = true;
+                updateStatus();
+                addTestResult('Extension', 'Terminal fixes applied successfully!');
+            }
+        });
+    </script>
+</body>
+</html>

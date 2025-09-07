@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+*.pyc
+__pycache__/
+
+# Build outputs
+*.crx
+*.pem
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Test files
+test-output/
+coverage/
+
+# Environment
+.env
+.env.local
+
+# Python
+venv/
+*.egg-info/
+dist/
+build/

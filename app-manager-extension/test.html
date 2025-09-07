@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extension Test</title>
+</head>
+<body>
+    <h1>App Manager Extension Test</h1>
+    <div id="status">Testing...</div>
+    
+    <script type="module">
+        // Test if modules can be imported
+        import { AppRegistry } from './lib/appRegistry.js';
+        import { StatusChecker } from './lib/statusChecker.js';
+        import { SearchEngine } from './lib/searchEngine.js';
+        import { CommandRunner } from './lib/commandRunner.js';
+        
+        const status = document.getElementById('status');
+        
+        try {
+            const registry = new AppRegistry();
+            const statusChecker = new StatusChecker();
+            const searchEngine = new SearchEngine();
+            const commandRunner = new CommandRunner();
+            
+            status.innerHTML = '<span style="color: green;">✓ All modules loaded successfully!</span>';
+            console.log('All modules loaded successfully');
+        } catch (error) {
+            status.innerHTML = '<span style="color: red;">✗ Error: ' + error.message + '</span>';
+            console.error('Module loading error:', error);
+        }
+    </script>
+</body>
+</html>

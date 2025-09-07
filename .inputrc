@@ -1,0 +1,32 @@
+# Input configuration for better terminal behavior
+# This helps fix the character-per-line issue
+
+# Enable readline's bracketed paste mode
+set enable-bracketed-paste on
+
+# Disable flow control (Ctrl-S/Ctrl-Q)
+set enable-keypad on
+
+# Better line editing
+set horizontal-scroll-mode off
+
+# Show all completions immediately
+set show-all-if-ambiguous on
+
+# Case-insensitive completion
+set completion-ignore-case on
+
+# Visible bell instead of audible
+set bell-style visible
+
+# Better history search
+set history-preserve-point on
+set history-size 1000
+
+# Fix for input buffering
+set input-meta on
+set output-meta on
+set convert-meta off
+
+# Ensure proper line handling
+set enable-meta-key on

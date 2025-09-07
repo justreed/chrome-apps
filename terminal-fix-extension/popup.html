@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Terminal Fix Control</title>
+    <style>
+        body {
+            width: 300px;
+            padding: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+        }
+        
+        h2 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .status-value {
+            font-weight: bold;
+        }
+        
+        .fixed {
+            color: #4CAF50;
+        }
+        
+        .not-fixed {
+            color: #FF5252;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .config {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 15px 0;
+        }
+        
+        .config-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+        }
+        
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+        }
+        
+        label {
+            font-size: 14px;
+        }
+        
+        .info {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            line-height: 1.4;
+        }
+        
+        .icon {
+            font-size: 20px;
+        }
+        
+        #test-output {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            max-height: 100px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .test-line {
+            white-space: pre;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+    <h2>
+        <span class="icon">🖥️</span>
+        Terminal Fix Control
+    </h2>
+    
+    <div class="status">
+        <div class="status-row">
+            <span>Status:</span>
+            <span id="status" class="status-value not-fixed">Not Applied</span>
+        </div>
+        <div class="status-row">
+            <span>Terminal Width:</span>
+            <span id="width" class="status-value">65 chars</span>
+        </div>
+        <div class="status-row">
+            <span>Terminal Height:</span>
+            <span id="height" class="status-value">51 lines</span>
+        </div>
+    </div>
+    
+    <button id="apply-fix" class="btn-primary">Apply Terminal Fixes</button>
+    <button id="test-width" class="btn-secondary">Test Width (65 chars)</button>
+    <button id="refresh-tab" class="btn-secondary">Refresh Tab</button>
+    
+    <div class="config">
+        <div class="config-row">
+            <label for="width-input">Width (chars):</label>
+            <input type="number" id="width-input" value="65" min="40" max="120">
+        </div>
+        <div class="config-row">
+            <label for="height-input">Height (lines):</label>
+            <input type="number" id="height-input" value="51" min="20" max="80">
+        </div>
+    </div>
+    
+    <div id="test-output"></div>
+    
+    <div class="info">
+        This extension fixes:
+        <br>• Terminal width to fit Chrome sidebar
+        <br>• Spinner animations showing on multiple lines
+        <br>• Carriage return/line feed issues
+        <br>• Input character display problems
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

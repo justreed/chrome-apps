@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Manager</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search applications...">
+                <button id="refreshBtn" class="refresh-btn" title="Refresh">↻</button>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="running">Running</button>
+                <button class="filter-btn" data-filter="stopped">Stopped</button>
+                <button class="filter-btn" data-filter="docker">Docker</button>
+            </div>
+        </header>
+
+        <!-- Error display -->
+        <div id="errorContainer" class="error-container hidden"></div>
+
+        <!-- Loading indicator -->
+        <div id="loadingIndicator" class="loading">
+            <div class="spinner"></div>
+            <span>Loading applications...</span>
+        </div>
+
+        <!-- Applications list -->
+        <div id="appList" class="app-list"></div>
+
+        <!-- App details modal -->
+        <div id="detailsModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h3>Application Details</h3>
+                <pre id="detailsContent" class="json-view"></pre>
+                <div class="modal-actions">
+                    <button id="copyJsonBtn" class="btn btn-secondary">Copy JSON</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Command output modal -->
+        <div id="outputModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h3>Command Output</h3>
+                <pre id="outputContent" class="output-view"></pre>
+                <div class="modal-actions">
+                    <button id="clearOutputBtn" class="btn btn-secondary">Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>
